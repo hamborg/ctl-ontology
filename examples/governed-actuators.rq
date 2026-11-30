@@ -1,0 +1,24 @@
+# Which actuators does each documented curve govern?
+# Covers both bindings: by instance (a per-room copy of the function, whose
+# output is a property of the actuator) and by role (the function's output
+# actuates a role, which the actuator fills directly or through a narrower role).
+PREFIX ctl:  <https://hamborg.github.io/ctl-ontology#>
+PREFIX s223: <http://data.ashrae.org/standard223#>
+
+SELECT DISTINCT ?curve ?binding ?actuator WHERE {
+  {
+    ?function ctl:instanceOf ?template ;
+              ctl:usesCurve ?curve ;
+              s223:hasOutput ?out .
+    ?actuator s223:hasProperty ?out .
+    BIND("instance" AS ?binding)
+  } UNION {
+    ?function ctl:usesCurve ?curve ;
+              s223:hasOutput ?out .
+    ?out ctl:actuates ?actRole .
+    ?role ctl:specialises* ?actRole .
+    ?actuator ctl:fillsRole ?role .
+    BIND("role" AS ?binding)
+  }
+}
+ORDER BY ?curve ?actuator

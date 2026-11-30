@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:vann="http://purl.org/vocab/vann/"
+>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#interpolation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">interpolation</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a curve to how its output is computed between breakpoints.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#InterpolationMethod"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#appliesTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">applies to</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a compensation function to the applicability scope it applies to.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#ApplicabilityScope"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#hasPlacement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">has placement</rdfs:label>
+    <rdfs:comment xml:lang="en">Where a terminal unit sits relative to the building, as stated in the documents, for example 'beneath facade window'. Used to decide whether a device meets a role's selection criterion.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#selectionCriterion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">selection criterion</rdfs:label>
+    <rdfs:comment xml:lang="en">The text by which a function description selects the devices of a role, for example 'telestats at the facades'. It records why devices fill the role.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="en">CTL: Control Logic Ontology</dcterms:title>
+    <dcterms:description xml:lang="en">CTL is a lightweight ontology for the control logic that design documentation states about building services: the characteristic curves of a function description (for example "the damper opens from 0 % at 800 ppm CO2 to 100 % at 1200 ppm") and which devices each curve governs. It complements ASHRAE 223P, which models a control function's inputs and outputs (s223:Function, s223:hasInput, s223:hasOutput) but not the curve that maps one to the other, and Brick, which models the points. CTL captures design intent at the level a function description gives it, far less detailed than executable control sequences such as CDL or ASHRAE 231P, so that operation can be checked against it.
+
+A function is bound to devices in one of two ways. By instance: one copy of the function per device or room, each pointing to the template it copies (ctl:instanceOf), used when every room has its own input (a CO2 sensor per room). By role: one function whose output acts on a device role (ctl:actuates), which devices fill (ctl:fillsRole), used when one shared input drives many devices (outdoor temperature driving all facade radiator valves). An installed sensor fills the input slot of a function with ctl:fillsSlot.</dcterms:description>
+    <rdfs:comment xml:lang="en">Earlier drafts of this vocabulary, used in the graphs of the study it was developed for, used the namespace urn:kgov:control#. Replace that namespace with https://hamborg.github.io/ctl-ontology# to update such data (scripts/migrate_from_urn.py).</rdfs:comment>
+    <dcterms:creator>Lasse Hamborg</dcterms:creator>
+    <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</dcterms:issued>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</dcterms:modified>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <vann:preferredNamespacePrefix>ctl</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>https://hamborg.github.io/ctl-ontology#</vann:preferredNamespaceUri>
+    <rdfs:seeAlso rdf:resource="http://data.ashrae.org/standard223"/>
+    <rdfs:seeAlso rdf:resource="https://brickschema.org/schema/Brick"/>
+    <owl:versionIRI rdf:resource="https://hamborg.github.io/ctl-ontology/0.1.0"/>
+    <owl:versionInfo>0.1.0</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#x">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">x</rdfs:label>
+    <rdfs:comment xml:lang="en">The input value of a breakpoint, in the curve's x unit.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Breakpoint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#role">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">role</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a compensation function to how its output acts on the actuator: as the demand itself or as a limit.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#OutputRole"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#Linear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://hamborg.github.io/ctl-ontology#InterpolationMethod"/>
+    <rdfs:label xml:lang="en">linear</rdfs:label>
+    <rdfs:comment xml:lang="en">Straight lines between consecutive breakpoints.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#scopeDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">scope description</rdfs:label>
+    <rdfs:comment xml:lang="en">The text that describes an applicability scope, for example the control panel and areas a function description covers.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#ApplicabilityScope"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#y">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">y</rdfs:label>
+    <rdfs:comment xml:lang="en">The output value of a breakpoint, in the curve's y unit.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Breakpoint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#CompensationCurve">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://data.ashrae.org/standard223#Function"/>
+    <rdfs:label xml:lang="en">Compensation curve function</rdfs:label>
+    <rdfs:comment xml:lang="en">A control function that computes its output from its input through a curve (ctl:usesCurve). The name follows the Scandinavian term for such functions ('kompenseringskurve'). Its input and output are given with s223:hasInput and s223:hasOutput. A function described once for many devices is a template; the copies made per device or room point to it with ctl:instanceOf.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#specialises">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">specialises</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a device role to a broader role it narrows, for example 'radiator valves at the facades' to 'radiator valves'. Whatever fills the narrower role also belongs to the broader one.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#OperatingMode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Operating mode</rdfs:label>
+    <rdfs:comment xml:lang="en">An operating mode of a plant or controller named in a function description, for example 'Stop', 'Comfort' or 'Night'.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#textDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">text description</rdfs:label>
+    <rdfs:comment xml:lang="en">The passage of the source document that describes a function, verbatim.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#actuates">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">actuates</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a function's output property to the device role it acts on. Used for binding by role, when one function drives every device that fills the role (for example one outdoor-temperature curve setting the minimum position of all facade radiator valves).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://data.ashrae.org/standard223#Property"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#priorityStatement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">priority statement</rdfs:label>
+    <rdfs:comment xml:lang="en">What the documentation says about a function's priority over other functions acting on the same actuator, as text.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#DeviceRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Device role</rdfs:label>
+    <rdfs:comment xml:lang="en">A role that a function description assigns to a group of devices or spaces without listing them, for example 'radiator valves at the facades' or 'rooms with a CO2 sensor'. Devices and spaces that belong to the group fill the role (ctl:fillsRole). Roles can specialise broader roles (ctl:specialises).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#withinScope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">within scope</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a device role to the applicability scope it is defined in.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#ApplicabilityScope"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#yUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">y unit</rdfs:label>
+    <rdfs:comment xml:lang="en">The unit of a curve's output quantity, as a QUDT unit (for example unit:PERCENT).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#yQuantityLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">y quantity label</rdfs:label>
+    <rdfs:comment xml:lang="en">The name of a curve's output quantity as written in the source document, for example 'Ventilstilling (%)'.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b4">
+    <rdf:first rdf:resource="https://hamborg.github.io/ctl-ontology#MinimumPosition"/>
+    <rdf:rest rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#PositionDemand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://hamborg.github.io/ctl-ontology#OutputRole"/>
+    <rdfs:label xml:lang="en">position demand</rdfs:label>
+    <rdfs:comment xml:lang="en">The output is the position demand sent to the actuator (for example the VAV damper position from CO2 compensation).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#remainsActiveInMode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">remains active in mode</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a compensation function to an operating mode in which, according to the documentation, it stays active (for example downdraught compensation that stays active while the plant is stopped).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#OperatingMode"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#InterpolationMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Interpolation method</rdfs:label>
+    <rdfs:comment xml:lang="en">How a curve's output is computed between two breakpoints.</rdfs:comment>
+    <owl:oneOf rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b1"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#sourceLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">source label</rdfs:label>
+    <rdfs:comment xml:lang="en">The name a curve or function has in the source document, for example 'Kuldedrop' or 'Luftkvalitet'. Kept verbatim so the graph can be traced back to the document.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b2">
+    <rdf:first rdf:resource="https://hamborg.github.io/ctl-ontology#Step"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#instanceOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">instance of</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a per-device or per-room copy of a compensation function to the template function it copies. Used for binding by instance, when every device or room has its own input and output (for example one CO2 compensation per room, with the room's own CO2 sensor as input). The copy has its own s223:hasInput and s223:hasOutput and normally the same curve as the template.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b1">
+    <rdf:first rdf:resource="https://hamborg.github.io/ctl-ontology#Linear"/>
+    <rdf:rest rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#Breakpoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Breakpoint</rdfs:label>
+    <rdfs:comment xml:lang="en">One point (x, y) of a curve. Between breakpoints the curve follows its interpolation method; outside the first and last breakpoint the output is held at the nearest breakpoint's y value.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#fillsRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">fills role</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a device or space to a device role it belongs to. A device that fills a role is governed by the functions whose output actuates that role or a role it specialises.</rdfs:comment>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#DeviceRole"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#MaximumPosition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://hamborg.github.io/ctl-ontology#OutputRole"/>
+    <rdfs:label xml:lang="en">maximum position</rdfs:label>
+    <rdfs:comment xml:lang="en">The output is an upper limit on the actuator position.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#xUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">x unit</rdfs:label>
+    <rdfs:comment xml:lang="en">The unit of a curve's input quantity, as a QUDT unit (for example unit:DEG_C or unit:PPM).</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://qudt.org/schema/qudt/Unit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Unit (QUDT)</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://qudt.org/schema/qudt/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#MinimumPosition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://hamborg.github.io/ctl-ontology#OutputRole"/>
+    <rdfs:label xml:lang="en">minimum position</rdfs:label>
+    <rdfs:comment xml:lang="en">The output is a lower limit on the actuator position: the actuator follows its own controller but never closes below this value (for example a radiator valve's minimum opening for downdraught compensation).</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#intent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">intent</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a compensation function to the purpose stated for it.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#Intent"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#activationCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">activation condition</rdfs:label>
+    <rdfs:comment xml:lang="en">The condition under which the documentation says a function is active, as text, for example 'at outdoor temperature below 6 °C'.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#Step">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://hamborg.github.io/ctl-ontology#InterpolationMethod"/>
+    <rdfs:label xml:lang="en">step</rdfs:label>
+    <rdfs:comment xml:lang="en">The output keeps the y value of the last breakpoint passed until the next breakpoint is reached.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#ApplicabilityScope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Applicability scope</rdfs:label>
+    <rdfs:comment xml:lang="en">The part of a building or plant that a function description applies to, for example a control panel and the rooms it serves.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#xQuantityLabel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">x quantity label</rdfs:label>
+    <rdfs:comment xml:lang="en">The name of a curve's input quantity as written in the source document, for example 'Udetemperatur (°C)'.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#Curve">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Curve</rdfs:label>
+    <rdfs:comment xml:lang="en">A characteristic curve stated in design documentation: a piecewise function from an input quantity (x) to an output quantity (y), given by its breakpoints and an interpolation method. A curve is a description only; the control function that applies it is a ctl:CompensationCurve.</rdfs:comment>
+    <skos:example xml:lang="en">The 'Kuldedrop' curve: valve position 10 % at 0 °C outdoor temperature, falling linearly to 0 % at 6 °C.</skos:example>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://data.ashrae.org/standard223#Property">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Property (ASHRAE 223P)</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.ashrae.org/standard223"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#usesCurve">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">uses curve</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a compensation function to the curve it applies. Several functions, for example one per room, can use the same curve.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#CompensationCurve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#OutputRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Output role</rdfs:label>
+    <rdfs:comment xml:lang="en">How a function's output acts on the actuator: as the demand itself, or as a limit on a demand computed elsewhere.</rdfs:comment>
+    <owl:oneOf rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b3"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/modified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#fillsSlot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">fills slot</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates an installed point or sensor (for example a Brick point) to a property that a function description uses as an input without naming the installed point (for example 'the outdoor temperature'). This binds the documented input to the measured time series.</rdfs:comment>
+    <rdfs:range rdf:resource="http://data.ashrae.org/standard223#Property"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#hasBreakpoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has breakpoint</rdfs:label>
+    <rdfs:comment xml:lang="en">Relates a curve to one of its breakpoints. A curve has at least two.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://hamborg.github.io/ctl-ontology#Curve"/>
+    <rdfs:range rdf:resource="https://hamborg.github.io/ctl-ontology#Breakpoint"/>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2002/07/owl#versionInfo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://data.ashrae.org/standard223#Function">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Function (ASHRAE 223P)</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://data.ashrae.org/standard223"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b3">
+    <rdf:first rdf:resource="https://hamborg.github.io/ctl-ontology#PositionDemand"/>
+    <rdf:rest rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://hamborg.github.io/ctl-ontology#Intent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Intent</rdfs:label>
+    <rdfs:comment xml:lang="en">The purpose stated for a control function, for example 'reduce the CO2 level in the room' or 'compensate for cold downdraught from windows'.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://hamborg.github.io/ctl-ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd2f9b6f0595b4830a78d1e0447ef33f1b5">
+    <rdf:first rdf:resource="https://hamborg.github.io/ctl-ontology#MaximumPosition"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/issued">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>
