@@ -1,0 +1,111 @@
+<div class="section" id="introduction">
+  <h2>Introduction</h2>
+  <p>CTL (Control Logic Ontology) describes the control logic that design documentation states for building
+  services: the characteristic curves of a function description, such as <em>"the damper opens from 0 % at
+  800 ppm CO<sub>2</sub> to 100 % at 1200 ppm"</em>, and which devices each curve governs. It was developed to
+  carry the function description of a building into a knowledge graph next to its P&amp;IDs, plans, point
+  list and product data, so that the building's operation can be checked against its design intent.</p>
+  <p>CTL fills a gap between two existing standards. <a href="http://data.ashrae.org/standard223">ASHRAE 223P</a>
+  models a control function's inputs and outputs (<code>s223:Function</code>, <code>s223:hasInput</code>,
+  <code>s223:hasOutput</code>) but not the curve that maps one to the other, and
+  <a href="https://brickschema.org">Brick</a> models the points. Executable control sequences, such as the Control
+  Description Language (CDL) and ASHRAE 231P, are far more detailed than what a function description gives.
+  CTL stays at the level of the document: a curve, the devices it applies to, and the stated conditions.</p>
+
+  <h3 id="curves">Curves</h3>
+  <p>A <code>ctl:Curve</code> is a piecewise function given by its breakpoints, units and interpolation. A
+  <code>ctl:CompensationCurve</code> is the control function (a subclass of <code>s223:Function</code>) that
+  applies a curve to its input to produce its output.</p>
+  <pre>ex:Curve_Downdraught a ctl:Curve ;
+    ctl:xUnit unit:DEG_C ;  ctl:yUnit unit:PERCENT ;
+    ctl:interpolation ctl:Linear ;
+    ctl:hasBreakpoint [ ctl:x 0.0 ; ctl:y 10.0 ] , [ ctl:x 6.0 ; ctl:y 0.0 ] .
+
+ex:Fn_Downdraught a ctl:CompensationCurve ;
+    ctl:usesCurve ex:Curve_Downdraught ;
+    ctl:role ctl:MinimumPosition ;
+    s223:hasInput  ex:Prop_OutdoorTemp ;
+    s223:hasOutput ex:Prop_FacadeValveMinPos .</pre>
+
+  <h3 id="binding">Binding a function to devices</h3>
+  <p>A function description rarely lists devices. It says "the valves at the facades" or "each room". CTL binds
+  a function to the devices it governs in one of two ways:</p>
+  <svg viewBox="0 0 840 252" width="840" role="img" aria-label="Binding by role and binding by instance" style="max-width:100%;font-family:sans-serif;font-size:12.5px">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+    <text x="10" y="18" font-weight="bold">By role: one function, many devices</text>
+    <rect x="10" y="32" width="150" height="40" rx="6" fill="#eef4fb" stroke="#4a7ab5"/>
+    <text x="85" y="50" text-anchor="middle">ex:Fn_Downdraught</text>
+    <text x="85" y="65" text-anchor="middle" fill="#666">ctl:CompensationCurve</text>
+    <line x1="160" y1="52" x2="248" y2="52" stroke="#555" marker-end="url(#arr)"/>
+    <text x="204" y="26" text-anchor="middle" fill="#444">s223:hasOutput</text>
+    <rect x="250" y="32" width="140" height="40" rx="6" fill="#fdf3e6" stroke="#c98a2b"/>
+    <text x="320" y="50" text-anchor="middle">ex:Prop_MinPos</text>
+    <text x="320" y="65" text-anchor="middle" fill="#666">s223:Property</text>
+    <line x1="390" y1="52" x2="468" y2="52" stroke="#555" marker-end="url(#arr)"/>
+    <text x="429" y="26" text-anchor="middle" fill="#444">ctl:actuates</text>
+    <rect x="470" y="32" width="160" height="40" rx="6" fill="#eaf6ec" stroke="#3f8f50"/>
+    <text x="550" y="50" text-anchor="middle">ex:Role_FacadeValve</text>
+    <text x="550" y="65" text-anchor="middle" fill="#666">ctl:DeviceRole</text>
+    <rect x="720" y="22" width="110" height="26" rx="6" fill="#fff" stroke="#999"/>
+    <text x="775" y="39" text-anchor="middle">ex:Valve_101</text>
+    <rect x="720" y="56" width="110" height="26" rx="6" fill="#fff" stroke="#999"/>
+    <text x="775" y="73" text-anchor="middle">ex:Valve_102</text>
+    <line x1="720" y1="35" x2="632" y2="47" stroke="#555" marker-end="url(#arr)"/>
+    <line x1="720" y1="69" x2="632" y2="58" stroke="#555" marker-end="url(#arr)"/>
+    <text x="676" y="96" text-anchor="middle" fill="#444">ctl:fillsRole</text>
+
+    <text x="10" y="140" font-weight="bold">By instance: one copy of the function per room</text>
+    <rect x="10" y="154" width="150" height="40" rx="6" fill="#eef4fb" stroke="#4a7ab5"/>
+    <text x="85" y="172" text-anchor="middle">ex:Fn_CO2_Room_101</text>
+    <text x="85" y="187" text-anchor="middle" fill="#666">ctl:CompensationCurve</text>
+    <line x1="85" y1="194" x2="85" y2="222" stroke="#555" marker-end="url(#arr)"/>
+    <text x="92" y="214" fill="#444">ctl:instanceOf</text>
+    <rect x="10" y="224" width="150" height="24" rx="6" fill="#eef4fb" stroke="#4a7ab5" stroke-dasharray="4 3"/>
+    <text x="85" y="241" text-anchor="middle">ex:Fn_CO2 (template)</text>
+    <line x1="160" y1="166" x2="300" y2="166" stroke="#555" marker-end="url(#arr)"/>
+    <text x="225" y="160" text-anchor="middle" fill="#444">s223:hasInput</text>
+    <rect x="302" y="152" width="150" height="28" rx="6" fill="#fff" stroke="#999"/>
+    <text x="377" y="171" text-anchor="middle">ex:Room_101_CO2</text>
+    <line x1="160" y1="186" x2="300" y2="208" stroke="#555" marker-end="url(#arr)"/>
+    <text x="236" y="216" text-anchor="middle" fill="#444">s223:hasOutput</text>
+    <rect x="302" y="196" width="190" height="28" rx="6" fill="#fdf3e6" stroke="#c98a2b"/>
+    <text x="397" y="215" text-anchor="middle">ex:Room_101_DamperDemand</text>
+    <rect x="600" y="196" width="150" height="28" rx="6" fill="#fff" stroke="#999"/>
+    <text x="675" y="215" text-anchor="middle">ex:Room_101_VAV</text>
+    <line x1="600" y1="210" x2="494" y2="210" stroke="#555" marker-end="url(#arr)"/>
+    <text x="547" y="203" text-anchor="middle" fill="#444">s223:hasProperty</text>
+  </svg>
+  <table>
+    <tr><th>Binding</th><th>Use when</th><th>Terms</th></tr>
+    <tr><td>By role</td><td>One shared input drives many devices (outdoor temperature driving all facade radiator valves)</td>
+        <td><code>ctl:actuates</code>, <code>ctl:DeviceRole</code>, <code>ctl:fillsRole</code>, <code>ctl:specialises</code>, <code>ctl:selectionCriterion</code></td></tr>
+    <tr><td>By instance</td><td>Every device or room has its own input (a CO<sub>2</sub> sensor per room)</td>
+        <td><code>ctl:instanceOf</code> with <code>s223:hasInput</code> / <code>s223:hasOutput</code> per copy</td></tr>
+  </table>
+  <p>When a function description names an input only by its quantity ("the outdoor temperature"), the installed
+  sensor that measures it fills that input with <code>ctl:fillsSlot</code>, which links the documented input to
+  its time series. The remaining terms keep what the document says about a function, verbatim where possible:
+  its intent, activation condition, priority, operating modes and scope.</p>
+  <p>Complete example: <a href="examples/role-and-instance-binding.ttl">examples/role-and-instance-binding.ttl</a>.
+  A SPARQL query that lists the actuators each curve governs, for both bindings:
+  <a href="examples/governed-actuators.rq">examples/governed-actuators.rq</a>.</p>
+
+  <h3 id="valuesets">Value sets</h3>
+  <p>Two classes are closed lists of named individuals:</p>
+__INDIVIDUALS__
+
+  <h3 id="downloads">Downloads</h3>
+  <p>Current version (__VERSION__):
+  <a href="ctl.ttl">Turtle</a> ·
+  <a href="ctl.rdf">RDF/XML</a> ·
+  <a href="ctl.jsonld">JSON-LD</a> ·
+  <a href="ctl.nt">N-Triples</a></p>
+  <p>Source: <a href="https://github.com/hamborg/ctl-namespace">github.com/hamborg/ctl-namespace</a>.
+  Data written with the draft namespace <code>urn:kgov:control#</code> can be moved to this one with
+  <code>scripts/migrate_from_urn.py</code>; the term names are the same.</p>
+
+  <h3 id="cite">How to cite</h3>
+  <p>Hamborg, L. (2026). <em>CTL: Control Logic Ontology</em> (version __VERSION__).
+  <a href="https://hamborg.github.io/ctl-namespace">https://hamborg.github.io/ctl-namespace</a></p>
+  <p>CTL is published under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> licence.</p>
+</div>

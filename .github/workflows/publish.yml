@@ -1,0 +1,39 @@
+# Builds the documentation site from ctl.ttl and publishes it to the gh-pages branch,
+# which GitHub Pages serves at https://hamborg.github.io/ctl-namespace
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Check that the ontology and examples parse
+        run: |
+          python -c "from rdflib import Graph; import glob; [Graph().parse(f) for f in ['ctl.ttl', *glob.glob('examples/*.ttl')]]; print('All files parse')"
+      - name: Build site
+        run: python scripts/build.py
+      - name: Publish to gh-pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          publish_branch: gh-pages
+          force_orphan: true

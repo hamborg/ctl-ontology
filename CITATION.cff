@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CTL, please cite it as below."
+title: "CTL: Control Logic Ontology"
+version: "0.1.0"
+date-released: "2026-11-30"
+license: CC-BY-4.0
+url: "https://hamborg.github.io/ctl-namespace"
+repository-code: "https://github.com/hamborg/ctl-namespace"
+type: dataset
+authors:
+  - family-names: "Hamborg"
+    given-names: "Lasse"
+keywords:
+  - ontology
+  - building services
+  - HVAC control
+  - function description
+  - ASHRAE 223P
+  - Brick
