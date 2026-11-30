@@ -20,8 +20,8 @@ from rdflib import Graph, URIRef, OWL, RDF, RDFS
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-ONT = URIRef("https://hamborg.github.io/ctl-namespace")
-NS = "https://hamborg.github.io/ctl-namespace#"
+ONT = URIRef("https://hamborg.github.io/ctl-ontology")
+NS = "https://hamborg.github.io/ctl-ontology#"
 FORMATS = {"ttl": "turtle", "rdf": "xml", "jsonld": "json-ld", "nt": "nt"}
 
 

@@ -1,7 +1,7 @@
 # CTL: Control Logic Ontology
 
-**Namespace:** `https://hamborg.github.io/ctl-namespace#` · **Prefix:** `ctl` · **Version:** 0.1.0 · **Licence:** [CC BY 4.0](LICENSE)
-**Documentation:** https://hamborg.github.io/ctl-namespace
+**Namespace:** `https://hamborg.github.io/ctl-ontology#` · **Prefix:** `ctl` · **Version:** 0.1.0 · **Licence:** [CC BY 4.0](LICENSE)
+**Documentation:** https://hamborg.github.io/ctl-ontology
 
 CTL is a lightweight ontology for the control logic that design documentation states for building services:
 the characteristic curves of a function description (for example "the damper opens from 0 % at 800 ppm CO₂ to
@@ -59,7 +59,7 @@ On GitHub, `.github/workflows/publish.yml` does the same on every push to `main`
 
 ## Citation
 
-Hamborg, L. (2026). *CTL: Control Logic Ontology* (version 0.1.0). https://hamborg.github.io/ctl-namespace
+Hamborg, L. (2026). *CTL: Control Logic Ontology* (version 0.1.0). https://hamborg.github.io/ctl-ontology
 
 ## Author
 

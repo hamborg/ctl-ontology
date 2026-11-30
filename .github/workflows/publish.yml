@@ -1,5 +1,5 @@
 # Builds the documentation site from ctl.ttl and publishes it to the gh-pages branch,
-# which GitHub Pages serves at https://hamborg.github.io/ctl-namespace
+# which GitHub Pages serves at https://hamborg.github.io/ctl-ontology
 name: Build and publish
 
 on:

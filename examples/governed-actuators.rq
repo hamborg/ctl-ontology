@@ -2,7 +2,7 @@
 # Covers both bindings: by instance (a per-room copy of the function, whose
 # output is a property of the actuator) and by role (the function's output
 # actuates a role, which the actuator fills directly or through a narrower role).
-PREFIX ctl:  <https://hamborg.github.io/ctl-namespace#>
+PREFIX ctl:  <https://hamborg.github.io/ctl-ontology#>
 PREFIX s223: <http://data.ashrae.org/standard223#>
 
 SELECT DISTINCT ?curve ?binding ?actuator WHERE {

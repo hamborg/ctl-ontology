@@ -9,13 +9,15 @@ import sys
 
 from rdflib import Graph, URIRef
 
-OLD = "urn:kgov:control#"
-NEW = "https://hamborg.github.io/ctl-namespace#"
+OLDS = ("urn:kgov:control#", "https://hamborg.github.io/ctl-namespace#")  # draft, and the address before the repo was renamed
+NEW = "https://hamborg.github.io/ctl-ontology#"
 
 
 def swap(term):
-    if isinstance(term, URIRef) and str(term).startswith(OLD):
-        return URIRef(NEW + str(term)[len(OLD):])
+    if isinstance(term, URIRef):
+        for old in OLDS:
+            if str(term).startswith(old):
+                return URIRef(NEW + str(term)[len(old):])
     return term
 
 
@@ -23,7 +25,7 @@ def main(src: str, dst: str) -> None:
     g = Graph().parse(src)
     out = Graph()
     for prefix, ns in g.namespaces():
-        out.bind(prefix, NEW if str(ns) == OLD else ns, override=True, replace=True)
+        out.bind(prefix, NEW if str(ns) in OLDS else ns, override=True, replace=True)
     out.bind("ctl", NEW, override=True, replace=True)
     n = 0
     for s, p, o in g:

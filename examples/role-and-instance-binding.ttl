@@ -8,7 +8,7 @@
 
 @prefix bot: <https://w3id.org/bot#> .
 @prefix brick: <https://brickschema.org/schema/Brick#> .
-@prefix ctl: <https://hamborg.github.io/ctl-namespace#> .
+@prefix ctl: <https://hamborg.github.io/ctl-ontology#> .
 @prefix ex: <https://example.org/building/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
